@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-white text-brand-body font-sans antialiased selection:bg-brand-crimson selection:text-white;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        @apply font-heading text-brand-navy tracking-tight;
+    }
+}
+
+@layer components {
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-crimson px-7 py-3.5 font-heading text-sm font-bold uppercase tracking-wide text-white shadow-md transition-all duration-200 hover:bg-brand-crimson-dark hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-brand-crimson focus:ring-offset-2 active:scale-[0.98];
+    }
+
+    .btn-navy {
+        @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-navy px-7 py-3.5 font-heading text-sm font-bold uppercase tracking-wide text-white shadow-md transition-all duration-200 hover:bg-brand-blue hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-brand-navy focus:ring-offset-2 active:scale-[0.98];
+    }
+
+    .btn-outline-light {
+        @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/80 bg-white/10 px-7 py-3.5 font-heading text-sm font-bold uppercase tracking-wide text-white backdrop-blur-sm transition-all duration-200 hover:border-white hover:bg-white hover:text-brand-navy focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-brand-navy;
+    }
+
+    .btn-outline-navy {
+        @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-brand-navy bg-transparent px-7 py-3.5 font-heading text-sm font-bold uppercase tracking-wide text-brand-navy transition-all duration-200 hover:bg-brand-navy hover:text-white focus:outline-none focus:ring-2 focus:ring-brand-navy focus:ring-offset-2;
+    }
+
+    .section-eyebrow {
+        @apply inline-flex items-center gap-2 font-heading text-xs font-extrabold uppercase tracking-[0.18em] text-brand-crimson;
+    }
+
+    .section-eyebrow::before {
+        content: '';
+        @apply inline-block h-0.5 w-6 rounded-full bg-brand-crimson;
+    }
+
+    .card-surface {
+        @apply rounded-3xl border border-slate-200/80 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover;
+    }
+
+    .input-pill {
+        @apply w-full rounded-2xl border border-slate-200 bg-brand-gray-soft px-4 py-3 text-sm text-brand-navy placeholder-slate-400 transition-colors focus:border-brand-blue focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue/20;
+    }
+
+    /* Deep textured stucco navy background matching the existing contreraspaintingservices.com visual identity */
+    .stucco-dark-bg {
+        background-color: #101840;
+        background-image:
+            radial-gradient(rgba(63, 72, 142, 0.24) 1px, transparent 0),
+            radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0),
+            linear-gradient(135deg, #0b1130 0%, #151e4d 50%, #101840 100%);
+        background-size: 24px 24px, 16px 16px, 100% 100%;
+        background-position: 0 0, 8px 8px, 0 0;
+    }
+
+    /* Crisp white monochrome version of the Contreras Painting PNG logo for dark navy footer */
+    .logo-white-filter {
+        filter: brightness(0) invert(1);
+    }
+}
+
+[x-cloak] {
+    display: none !important;
+}
